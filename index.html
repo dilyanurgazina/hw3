@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seven Oaks - A Dark Fairytale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Special+Elite&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a1a;
+            --card-dark: #1a2a3a;
+            --teal: #00d4aa;
+            --coral: #ff6b7a;
+            --gold: #f5d76e;
+            --parchment: #c4a882;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: var(--parchment);
+            font-family: 'Caveat', cursive;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="2" fill="%2300d4aa"/><line x1="10" y1="10" x2="10" y2="2" stroke="%23ff6b7a" stroke-width="1"/></svg>'), auto;
+        }
+
+        /* ПСЕВДОЭЛЕМЕНТ: Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(255,255,255,.03) 2px, rgba(255,255,255,.03) 4px);
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+
+        /* ПСЕВДОЭЛЕМЕНТ: Vignette */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(10,10,26,0.8) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* POSITION ABSOLUTE: Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--teal);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation - INLINE-BLOCK + POSITION STICKY + Z-INDEX */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 10, 26, 0.9);
+            padding: 20px 50px;
+            border-bottom: 3px solid var(--teal);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav a {
+            display: inline-block;
+            color: var(--parchment);
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 20px;
+            position: relative;
+            transition: color 0.3s;
+            vertical-align: middle;
+        }
+
+        nav a:hover {
+            color: var(--teal);
+        }
+
+        /* ПСЕВДОЭЛЕМЕНТ: Animated underline */
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--teal);
+            transition: width 0.4s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Hero Section - POSITION RELATIVE */
+        .hero {
+            min-height: 100vh;
+            display: block;
+            text-align: center;
+            position: relative;
+            padding: 100px 20px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 20;
+            padding-top: 150px;
+        }
+
+        .hero h1 {
+            font-family: 'Bungee Shade', cursive;
+            font-size: 120px;
+            color: var(--teal);
+            margin-bottom: 20px;
+            animation: glitch 3s infinite;
+            text-shadow: 3px 3px 0 var(--coral), -3px -3px 0 var(--gold);
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translateX(0) skew(0deg); }
+            92% { transform: translateX(-5px) skew(-2deg); }
+            94% { transform: translateX(5px) skew(2deg); }
+            96% { transform: translateX(-3px) skew(1deg); }
+        }
+
+        .hero .subtitle {
+            font-size: 32px;
+            color: var(--coral);
+            font-style: italic;
+            transform: rotate(-1.5deg);
+            margin-bottom: 50px;
+        }
+
+        /* POSITION RELATIVE для кнопки */
+        .hero-btn {
+            display: inline-block;
+            padding: 18px 40px;
+            background: var(--card-dark);
+            color: var(--teal);
+            font-size: 24px;
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            text-decoration: none;
+            border: 3px dashed var(--teal);
+            border-radius: 15px 5px 15px 5px;
+            transform: rotate(1deg);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-btn:hover {
+            transform: rotate(-1deg) scale(1.05);
+            box-shadow: 0 0 20px var(--teal);
+        }
+
+        .hero-btn svg {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .hero-btn:hover .spiral-arrow {
+            animation: unfurl 0.8s ease-out forwards;
+        }
+
+        @keyframes unfurl {
+            0% { stroke-dashoffset: 100; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        /* POSITION ABSOLUTE: Sheep - расположены внизу hero */
+        .sheep-container {
+            position: absolute;
+            bottom: 50px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 15;
+        }
+
+        .sheep {
+            display: inline-block;
+            margin: 0 50px;
+            animation: bob 3s infinite ease-in-out;
+        }
+
+        .sheep:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .sheep:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Section */
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Special Elite', cursive;
+            font-size: 48px;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 60px;
+            transform: rotate(-1deg);
+            text-shadow: 2px 2px 0 var(--coral);
+        }
+
+        /* Event Cards - INLINE-BLOCK + POSITION RELATIVE */
+        .events-grid {
+            text-align: center;
+            font-size: 0;
+        }
+
+        .event-card {
+            display: inline-block;
+            width: 360px;
+            margin: 0 15px 40px 15px;
+            background: var(--card-dark);
+            padding: 30px;
+            border: 4px solid var(--teal);
+            border-radius: 20px 5px 20px 5px;
+            position: relative;
+            transition: all 0.3s;
+            vertical-align: top;
+            font-size: 16px;
+        }
+
+        .event-card:nth-child(1) {
+            transform: rotate(-1deg);
+        }
+
+        .event-card:nth-child(2) {
+            transform: rotate(1.5deg);
+        }
+
+        .event-card:nth-child(3) {
+            transform: rotate(-0.5deg);
+        }
+
+        .event-card:hover {
+            transform: rotate(0deg) scale(1.02);
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+        }
+
+        /* ПСЕВДОЭЛЕМЕНТ: Pin на карточках */
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--coral);
+            border-radius: 50%;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .event-name {
+            font-family: 'Special Elite', cursive;
+            font-size: 28px;
+            color: var(--teal);
+            margin-bottom: 10px;
+        }
+
+        .event-date {
+            font-size: 20px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        .event-teaser {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .more-btn {
+            background: none;
+            border: 2px solid var(--coral);
+            color: var(--coral);
+            padding: 10px 25px;
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .more-btn:hover {
+            background: var(--coral);
+            color: var(--bg-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Expandable details - max-height transition */
+        .event-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .event-details.expanded {
+            max-height: 500px;
+            margin-top: 20px;
+        }
+
+        /* Animated GIF placeholder */
+        .event-gif {
+            width: 80px;
+            height: 80px;
+            margin: 20px auto;
+            border-radius: 50%;
+            background: var(--teal);
+            animation: pulse 2s infinite;
+            position: relative;
+        }
+
+        /* ПСЕВДОЭЛЕМЕНТ: Звездочка внутри GIF */
+        .event-gif::before {
+            content: '★';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            color: var(--gold);
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        @keyframes spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .event-description {
+            font-size: 18px;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .ticket-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gold);
+            color: var(--bg-dark);
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .ticket-btn:hover {
+            background: var(--teal);
+            transform: scale(1.05);
+        }
+
+        /* Sign Up Section */
+        .signup {
+            background: var(--card-dark);
+            padding: 80px 20px;
+            border-top: 5px dashed var(--teal);
+            border-bottom: 5px dashed var(--coral);
+        }
+
+        .signup-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 24px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid var(--teal);
+            color: var(--parchment);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-bottom-color: var(--coral);
+        }
+
+        /* Submit button - POSITION RELATIVE для псевдоэлементов */
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--teal);
+            color: var(--bg-dark);
+            font-family: 'Special Elite', cursive;
+            font-size: 24px;
+            border: 4px dashed var(--coral);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .submit-btn:hover {
+            background: var(--coral);
+            color: var(--parchment);
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px var(--teal);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            margin-top: 30px;
+            font-size: 28px;
+            color: var(--gold);
+            animation: bounce 0.6s;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Footer - INLINE-BLOCK */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--parchment);
+            opacity: 0.7;
+        }
+
+        footer svg {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 60px; }
+            .hero .subtitle { font-size: 24px; }
+            .section-title { font-size: 36px; }
+            .event-card {
+                width: 100%;
+                margin: 0 0 40px 0;
+            }
+            .sheep { margin: 0 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- POSITION FIXED: Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation - INLINE-BLOCK + POSITION STICKY + Z-INDEX -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#join">Join</a>
+    </nav>
+
+    <!-- Hero Section - POSITION RELATIVE/ABSOLUTE -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Seven Oaks</h1>
+            <p class="subtitle">website which is run by the friends of SevenOaks.</p>
+            <a href="#events" class="hero-btn">
+                Read Stories of Seven Oaks
+                <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                    <path class="spiral-arrow" d="M 10,25 Q 15,10 25,15 T 40,25" 
+                          stroke="currentColor" stroke-width="3" fill="none" 
+                          stroke-dasharray="100" stroke-dashoffset="100"
+                          stroke-linecap="round"/>
+                </svg>
+            </a>
+        </div>
+
+        <!-- POSITION ABSOLUTE: Sheep -->
+        <div class="sheep-container">
+            <svg class="sheep" width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="50" rx="30" ry="25" fill="#f5f5f5"/>
+                <circle cx="40" cy="45" r="12" fill="#f5f5f5"/>
+                <circle cx="60" cy="45" r="12" fill="#f5f5f5"/>
+                <circle cx="50" cy="35" r="10" fill="#f5f5f5"/>
+                <ellipse cx="45" cy="65" rx="5" ry="3" fill="#333"/>
+                <rect x="42" y="65" width="3" height="15" fill="#333"/>
+                <rect x="52" y="65" width="3" height="15" fill="#333"/>
+                <circle cx="45" cy="48" r="2" fill="#333"/>
+                <circle cx="55" cy="48" r="2" fill="#333"/>
+            </svg>
+
+            <svg class="sheep" width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="50" rx="30" ry="25" fill="#f5f5f5"/>
+                <circle cx="40" cy="45" r="12" fill="#f5f5f5"/>
+                <circle cx="60" cy="45" r="12" fill="#f5f5f5"/>
+                <circle cx="50" cy="35" r="10" fill="#f5f5f5"/>
+                <ellipse cx="45" cy="65" rx="5" ry="3" fill="#333"/>
+                <rect x="42" y="65" width="3" height="15" fill="#333"/>
+                <rect x="52" y="65" width="3" height="15" fill="#333"/>
+                <circle cx="45" cy="48" r="2" fill="#333"/>
+                <circle cx="55" cy="48" r="2" fill="#333"/>
+            </svg>
+
+            <svg class="sheep" width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="50" rx="30" ry="25" fill="#f5f5f5"/>
+                <circle cx="40" cy="45" r="12" fill="#f5f5f5"/>
+                <circle cx="60" cy="45" r="12" fill="#f5f5f5"/>
+                <circle cx="50" cy="35" r="10" fill="#f5f5f5"/>
+                <ellipse cx="45" cy="65" rx="5" ry="3" fill="#333"/>
+                <rect x="42" y="65" width="3" height="15" fill="#333"/>
+                <rect x="52" y="65" width="3" height="15" fill="#333"/>
+                <circle cx="45" cy="48" r="2" fill="#333"/>
+                <circle cx="55" cy="48" r="2" fill="#333"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Events Section - INLINE-BLOCK + POSITION RELATIVE -->
+    <section id="events">
+        <div class="container">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid">
+                <!-- Event 1 - POSITION RELATIVE для pin -->
+                <div class="event-card">
+                    <h3 class="event-name">Family Sunday</h3>
+                    <p class="event-date">July 24 | 9:30am</p>
+                    <p class="event-teaser">A gathering in the whispering woods where stories come alive...</p>
+                    <button class="more-btn" onclick="toggleDetails(0)">More ▼</button>
+                    <div class="event-details" id="details-0">
+                        <div class="event-gif"></div>
+                        <p class="event-description">
+                            Join us for a magical Sunday morning where families gather beneath the ancient oaks. 
+                            Children will hear tales of wonder while adults enjoy artisan coffee and fresh pastries. 
+                            The button world awaits those brave enough to explore.
+                        </p>
+                        <a href="#" class="ticket-btn">Get Tickets</a>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="event-card">
+                    <h3 class="event-name">Lorem Ipsum</h3>
+                    <p class="event-date">July 21 | 9:30am</p>
+                    <p class="event-teaser">When the moon is full, the oaks remember everything...</p>
+                    <button class="more-btn" onclick="toggleDetails(1)">More ▼</button>
+                    <div class="event-details" id="details-1">
+                        <div class="event-gif"></div>
+                        <p class="event-description">
+                            A special evening event for those who dare. Stories told by candlelight under starry skies. 
+                            Bring a blanket, bring courage. Not recommended for the faint of heart. 
+                            The needle finds those who listen closely.
+                        </p>
+                        <a href="#" class="ticket-btn">Get Tickets</a>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="event-card">
+                    <h3 class="event-name">Family Sunday</h3>
+                    <p class="event-date">July 20 | 9:30am</p>
+                    <p class="event-teaser">Stitch your dreams into reality with needle and thread...</p>
+                    <button class="more-btn" onclick="toggleDetails(2)">More ▼</button>
+                    <div class="event-details" id="details-2">
+                        <div class="event-gif"></div>
+                        <p class="event-description">
+                            An afternoon workshop where imagination meets creation. Learn traditional hand-stitching, 
+                            paper craft, and button art. All materials provided. Create something beautiful, 
+                            or something haunting. The choice is yours.
+                        </p>
+                        <a href="#" class="ticket-btn">Get Tickets</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sign Up Section -->
+    <section class="signup" id="join">
+        <div class="container">
+            <h2 class="section-title">Join the Coven</h2>
+            <form class="signup-form" id="signupForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Secret Password</label>
+                    <input type="password" id="password" name="password" required minlength="6">
+                </div>
+                <button type="submit" class="submit-btn">Enter the Woods</button>
+            </form>
+            <div class="success-message" id="successMessage">
+                You're in! 🐑
+                <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="50" cy="50" rx="30" ry="25" fill="#f5f5f5"/>
+                    <circle cx="40" cy="45" r="12" fill="#f5f5f5"/>
+                    <circle cx="60" cy="45" r="12" fill="#f5f5f5"/>
+                    <circle cx="50" cy="35" r="10" fill="#f5f5f5"/>
+                    <ellipse cx="45" cy="65" rx="5" ry="3" fill="#333"/>
+                    <rect x="42" y="65" width="3" height="15" fill="#333"/>
+                    <rect x="52" y="65" width="3" height="15" fill="#333"/>
+                    <circle cx="45" cy="48" r="2" fill="#333"/>
+                    <circle cx="55" cy="48" r="2" fill="#333"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - INLINE-BLOCK -->
+    <footer>
+        Seven Oaks © hand-stitched with love
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="50" rx="30" ry="25" fill="#c4a882"/>
+            <circle cx="40" cy="45" r="12" fill="#c4a882"/>
+            <circle cx="60" cy="45" r="12" fill="#c4a882"/>
+            <circle cx="50" cy="35" r="10" fill="#c4a882"/>
+            <rect x="42" y="65" width="3" height="15" fill="#333"/>
+            <rect x="52" y="65" width="3" height="15" fill="#333"/>
+            <circle cx="45" cy="48" r="2" fill="#333"/>
+            <circle cx="55" cy="48" r="2" fill="#333"/>
+        </svg>
+    </footer>
+
+    <script>
+        // Create floating particles - POSITION ABSOLUTE
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Toggle event details - max-height transition
+        function toggleDetails(index) {
+            const details = document.getElementById(`details-${index}`);
+            const button = details.previousElementSibling;
+            
+            if (details.classList.contains('expanded')) {
+                details.classList.remove('expanded');
+                button.textContent = 'More ▼';
+            } else {
+                details.classList.add('expanded');
+                button.textContent = 'Less ▲';
+            }
+        }
+
+        // Handle form submission - Validation + DOM manipulation
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Basic validation
+            if (!name || !email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email');
+                return;
+            }
+            
+            // Show success message
+            document.getElementById('signupForm').reset();
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            createParticles();
+        });
+    </script>
+</body>
+</html>
